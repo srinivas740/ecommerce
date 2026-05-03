@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Products</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f3f3;
+        }
+
+        h2 {
+            background: #131921;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            width: 250px;
+            margin: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        button {
+            background: #ff9900;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #e68a00;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* 🔥 TOP CENTER TOAST */
+        #toast {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            opacity: 0;
+        }
+    </style>
+
+    <!-- ✅ JS (NO PAGE RELOAD + ANIMATION) -->
+    <script>
+        function addToCart(event){
+            event.preventDefault();
+
+            let form = event.target;
+
+            fetch(form.action, {
+                method: "POST",
+                body: new URLSearchParams(new FormData(form))
+            }).then(() => {
+                showToast();
+            });
+
+            return false;
+        }
+
+        function showToast(){
+            let toast = document.getElementById("toast");
+
+            toast.style.display = "block";
+            toast.style.opacity = "0";
+
+            setTimeout(() => {
+                toast.style.transition = "opacity 0.3s";
+                toast.style.opacity = "1";
+            }, 10);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                setTimeout(() => {
+                    toast.style.display = "none";
+                }, 300);
+            }, 1500);
+        }
+    </script>
+
+</head>
+
+<body>
+
+<h2>Products</h2>
+
+<!-- ✅ TOAST -->
+<div id="toast">✅ Item added to cart!</div>
+
+<div class="container">
+
+    <div class="card" th:each="p : ${products}">
+        <h3 th:text="${p.name}"></h3>
+        <p th:text="${p.brand}"></p>
+        <p class="price">₹ <span th:text="${p.price}"></span></p>
+        <p th:text="${p.specs}"></p>
+
+        <!-- ✅ UPDATED FORM -->
+        <form th:action="@{/add-to-cart}" method="post" onsubmit="return addToCart(event)">
+            <input type="hidden" name="id" th:value="${p.id}">
+            <button type="submit">Add to Cart</button>
+        </form>
+
+    </div>
+
+</div>
+
+<a href="/">⬅ Back</a>
+
+</body>
+</html>

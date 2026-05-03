@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f3f3;
+        }
+
+        h2 {
+            background: #131921;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            width: 70%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .left {
+            text-align: left;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        .qty a {
+            margin: 0 5px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .remove {
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .total {
+            text-align: center;
+            font-size: 22px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            display: block;
+            margin: 20px auto;
+            background: #ff9900;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .checkout-btn:hover {
+            background: #e68a00;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🛒 Your Cart</h2>
+
+<div class="container">
+
+    <div class="item" th:each="item : ${cart}">
+        <div class="left">
+            <h3 th:text="${item.product.name}"></h3>
+            <p th:text="${item.product.brand}"></p>
+        </div>
+
+        <div class="right">
+            <p class="price">₹ <span th:text="${item.product.price}"></span></p>
+
+            <div class="qty">
+                <a th:href="@{/decrease(id=${item.product.id})}">➖</a>
+                <span th:text="${item.quantity}"></span>
+                <a th:href="@{/increase(id=${item.product.id})}">➕</a>
+            </div>
+
+            <p>
+                Total: ₹
+                <span th:text="${item.product.price * item.quantity}"></span>
+            </p>
+
+            <a th:href="@{/remove(id=${item.product.id})}">
+                <button class="remove">Remove</button>
+            </a>
+        </div>
+    </div>
+
+    <!-- TOTAL -->
+    <div class="total">
+        Grand Total: ₹ <span th:text="${total}"></span>
+    </div>
+
+    <!-- CHECKOUT -->
+    <a href="/checkout">
+        <button class="checkout-btn">Proceed to Checkout</button>
+    </a>
+
+    <div class="back">
+        <a href="/">⬅ Continue Shopping</a>
+    </div>
+
+</div>
+
+</body>
+</html>

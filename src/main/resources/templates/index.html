@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>E-Commerce</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f3f3;
+            text-align: center;
+        }
+        h1 {
+            background: #131921;
+            color: white;
+            padding: 15px;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        .card {
+            display: inline-block;
+            width: 200px;
+            margin: 15px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🛒 Amazon Mini Store</h1>
+
+<div class="container">
+
+    <a href="/products?category=1">
+        <div class="card">Groceries</div>
+    </a>
+
+    <a href="/products?category=2">
+        <div class="card">Fashion</div>
+    </a>
+
+    <a href="/products?category=3">
+        <div class="card">Electronics</div>
+    </a>
+
+    <!-- NEW -->
+    <a href="/cart">
+        <div class="card">🛒 View Cart</div>
+    </a>
+
+    <a href="/orders">
+        <div class="card">📦 Order History</div>
+    </a>
+
+</div>
+
+</body>
+</html>

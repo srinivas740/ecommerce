@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order History</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f3f3;
+        }
+
+        h2 {
+            background: #131921;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            width: 70%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .order {
+            background: white;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        .order-id {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        hr {
+            margin-top: 10px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📦 Order History</h2>
+
+<div class="container">
+
+    <div class="order" th:each="o : ${orders}">
+        <div class="order-id">
+            Order ID: <span th:text="${o.orderId}"></span>
+        </div>
+
+        <h3 th:text="${o.productName}"></h3>
+        <p>Quantity: <span th:text="${o.quantity}"></span></p>
+        <p class="price">₹ <span th:text="${o.price}"></span></p>
+
+        <hr>
+    </div>
+
+    <a href="/">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>
